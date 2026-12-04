@@ -1,0 +1,2 @@
+# -AI-Based-Smart-Governance-and-Compliance-Monitoring-System-for-Coal-Mines
+AI-based smart governance and compliance monitoring system for coal mines . Uses AI and real-time data to track safety parameters, automate regulatory compliance checks, detect violations early, generate alerts and reports, and give mine authorities a single dashboard for transparent, data-driven decision making and accountability.
