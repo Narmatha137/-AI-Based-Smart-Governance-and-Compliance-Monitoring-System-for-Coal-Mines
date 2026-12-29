@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Coal Mine Compliance</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:900px;padding:16px;background:#f3f4f5;color:#1d2124}
+h1{border-bottom:6px solid #f2b705;padding-bottom:8px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,button{padding:8px;font:inherit}button{background:#1d2124;color:#fff;border:0;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+.bad{color:#b3261e;font-weight:700}div{overflow-x:auto}
+</style></head><body>
+<h1>Coal Mine Governance and Compliance</h1>
+<h2>Safety readings</h2>
+<form id="rf"><input name="mine" placeholder="Mine name" required>
+<input name="methane" type="number" step="any" placeholder="Methane %" required>
+<input name="co" type="number" step="any" placeholder="CO ppm" required>
+<input name="dust" type="number" step="any" placeholder="Dust mg/m3" required>
+<input name="temperature" type="number" step="any" placeholder="Temp C" required>
+<button>Check risk</button></form>
+<div><table id="rt"></table></div>
+<h2>Compliance tasks</h2>
+<form id="tf"><input name="mine" placeholder="Mine name" required>
+<input name="title" placeholder="Task, e.g. ventilation audit" required>
+<input name="dueDate" type="date" required><button>Add task</button></form>
+<div><table id="tt"></table></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const send=(u,m,b)=>fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b&&JSON.stringify(b)}).then(load);
+async function load(){
+ const r=await (await fetch('/api/readings')).json(), t=await (await fetch('/api/tasks')).json();
+ rt.innerHTML='<tr><th>Mine<th>Methane<th>CO<th>Dust<th>Temp<th>Risk</tr>'+r.reverse().map(x=>
+  `<tr><td>${esc(x.mine)}<td>${x.methane}<td>${x.co}<td>${x.dust}<td>${x.temperature}<td class="${x.risk>=50?'bad':''}">${x.risk}%</tr>`).join('');
+ tt.innerHTML='<tr><th>Mine<th>Task<th>Due<th>Status<th></tr>'+t.map(x=>
+  `<tr><td>${esc(x.mine)}<td>${esc(x.title)}<td>${x.dueDate}<td class="${x.status=='Overdue'?'bad':''}">${x.status}<td>${x.done?'':`<button onclick="send('/api/tasks/${x.id}/done','PUT')">Mark done</button>`}</tr>`).join('');
+}
+for(const [f,u] of [[rf,'/api/readings'],[tf,'/api/tasks']]) f.onsubmit=e=>{e.preventDefault();send(u,'POST',Object.fromEntries(new FormData(f)));f.reset()};
+load();
+</script></body></html>
