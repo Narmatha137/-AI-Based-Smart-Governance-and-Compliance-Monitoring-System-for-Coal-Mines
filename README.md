@@ -44,3 +44,6 @@ Open http://localhost:8080
 
 ## Future work
 Role-based login, IoT sensor input, alerts and real training data.
+
+## Live demo
+https://coal-mines-governance.onrender.com
