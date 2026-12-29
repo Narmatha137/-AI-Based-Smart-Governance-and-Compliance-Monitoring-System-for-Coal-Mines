@@ -1,17 +1,7 @@
-# AI-Based Smart Governance and Compliance Monitoring System for Coal Mines
+# Real-life-solution-for-Waste-management-
 
-Spring Boot, Spring Data JPA, H2, HTML/JS.
+# Project-Overview-
 
-## Features
-- Safety readings with AI risk score (logistic regression)
-- Compliance task tracking with overdue detection
-
-## Run
-Needs Java 17+ and Maven.
-
-    mvn spring-boot:run
-
-Open http://localhost:8080
-
-## Limitations
-The model is trained on synthetic data. It is a demo, not for real safety decisions. No login or roles yet.
+The Real Life Solution for Waste Management is a web-based application developed to simplify waste reporting and management. Users can report waste-related issues by providing details such as location, description, and photos. The system allows authorities to view complaints, assign cleaning tasks, update the complaint status, and monitor progress. This project helps improve cleanliness, reduces environmental pollution, and ensures efficient communication between citizens and waste management authorities.
+ Live-demo-
+ https://github.com/user-attachments/files/29690616/civicbin.html)[civicbin.html](https://github.com/user-attachments/files/29690616/civicbin.html
